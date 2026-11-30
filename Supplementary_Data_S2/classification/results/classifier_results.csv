@@ -1,0 +1,13 @@
+representation,family,features,train_n,test_n,correct,test_accuracy,test_macro_f1,test_balanced_accuracy,best_cv_macro_f1,params
+Morphology,RBF SVM,11,1940,486,358,0.7366255144032922,0.6587326660706578,0.6499173921896938,0.6574045892948586,"{""C"": 10.0, ""gamma"": 1.0}"
+Morphology,Random forest,11,1940,486,358,0.7366255144032922,0.6562175059032498,0.6468111200300504,0.6694094133860826,"{""max_depth"": 24, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 128}"
+Morphology,Histogram gradient boosting,11,1940,486,359,0.7386831275720165,0.6581605565743118,0.6443382442827575,0.6711643867499276,"{""early_stopping"": false, ""learning_rate"": 0.1, ""max_bins"": 64, ""max_iter"": 100, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 10}"
+Color,RBF SVM,57,1940,486,409,0.8415637860082305,0.8235087380921623,0.805192152186037,0.7852914135939812,"{""C"": 10.0, ""gamma"": 0.1}"
+Color,Random forest,57,1940,486,400,0.823045267489712,0.7823252990269994,0.7790584839499956,0.7968815673713031,"{""max_depth"": 24, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 128}"
+Color,Histogram gradient boosting,57,1940,486,411,0.845679012345679,0.8129672332588457,0.8120737143336471,0.8212551516187607,"{""early_stopping"": false, ""learning_rate"": 0.1, ""max_bins"": 64, ""max_iter"": 100, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 10}"
+Texture,RBF SVM,24,1940,486,352,0.7242798353909465,0.658058632786196,0.6606529353676984,0.689733850754018,"{""C"": 100.0, ""gamma"": 0.01}"
+Texture,Random forest,24,1940,486,359,0.7386831275720165,0.6705009340187592,0.6602371080008728,0.6491136489786322,"{""max_depth"": 16, ""max_features"": 0.5, ""min_samples_leaf"": 1, ""n_estimators"": 128}"
+Texture,Histogram gradient boosting,24,1940,486,360,0.7407407407407407,0.6821828205681185,0.6761976152938735,0.6602143005556023,"{""early_stopping"": false, ""learning_rate"": 0.15, ""max_bins"": 64, ""max_iter"": 100, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 10}"
+Combined,RBF SVM,92,1940,486,444,0.9135802469135802,0.8886543852334204,0.8890143764859105,0.8905125003036479,"{""C"": 50.0, ""gamma"": 0.01}"
+Combined,Random forest,92,1940,486,437,0.8991769547325102,0.8710252372579818,0.8682661561064464,0.8886150775953527,"{""max_depth"": 24, ""max_features"": ""sqrt"", ""min_samples_leaf"": 1, ""n_estimators"": 128}"
+Combined,Histogram gradient boosting,92,1940,486,447,0.9197530864197531,0.8972206061545652,0.8955517267208807,0.9089645803385509,"{""early_stopping"": false, ""learning_rate"": 0.2, ""max_bins"": 64, ""max_iter"": 100, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 30}"

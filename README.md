@@ -6,6 +6,7 @@
 - [SHA256 checksum](Supplementary_Data_S1.sha256).
 - [Browse the analysis code](reanalysis/code) and [metadata and data splits](reanalysis/data).
 - [TIFF image archive](date.zip) with all 2,426 analyzed single-seed images.
+- [Supplementary Data S2](Supplementary_Data_S2/README.md) contains our segmentation sensitivity analysis, digital ellipse measurements and comparison of three classifiers, with code and results.
 
 For a self-contained run, unpack Supplementary_Data_S1.zip and follow its README. The browsable reanalysis directory provides the same scripts and numeric records; image and mask payloads are in the complete package.
 
