@@ -81,7 +81,8 @@ Each material label combines a variety name and its recorded source. We sampled 
 
 We provide these files for academic and non-commercial research use under the conditions in `LICENSE.txt`.
 
-- Package version: `revision-2026-11-27-v10`.
+- The seed images, masks, descriptors, SVM analyses and harvest comparisons are available in [Supplementary Data S1, version 10](https://github.com/lllpppzz/PoplarSeed-VIS/tree/revision-2026-11-27-v10).
+- We provide the threshold-sensitivity checks, digital-target measurements and classifier comparisons in [Supplementary Data S2, version 11](https://github.com/lllpppzz/PoplarSeed-VIS/tree/revision-2026-11-30-v11/Supplementary_Data_S2). The SVM search grid and training folds are in S1. S2 includes the tree-model grids and the seed-level predictions for all three classifiers.
 - Image archive commit: `251a829552fe6355f43dd64492392c67f257d9a5`.
 - Image archive (`date.zip`) SHA256: `d6a230f2b854b53de4042442461653109ad906c772e79c56808b84a8ef749530`.
 - The complete package SHA256 is provided in `Supplementary_Data_S1.sha256` alongside the ZIP.
