@@ -2,11 +2,11 @@
 
 ## PoplarSeed-VIS segmentation, measurement and classification
 
-We provide code and results for three analyses: varying the segmentation threshold on all 2,426 seed images, measuring digital ellipses of known size, and comparing three classifiers on the same seven-material train/test split. The scripts read the images, masks, measurements and data splits from [Supplementary Data S1, version 10](https://github.com/lllpppzz/PoplarSeed-VIS/tree/revision-2026-11-27-v10). S2 contains the additional results without duplicating the original images. The digital ellipses are generated in memory and are separate from the seed collection.
+We provide code and results for three analyses: varying the segmentation threshold on all 2,426 seed images, measuring digital ellipses of known size, and comparing three classifiers on the same seven-material train/test split. The scripts read the images, masks, measurements and data splits from [Supplementary Data S1](../Supplementary_Data_S1.zip). S2 contains the additional results without duplicating the original images. The digital ellipses are generated in memory and are separate from the seed collection.
 
 ## Reproduction
 
-Download and extract [Supplementary Data S1](https://raw.githubusercontent.com/lllpppzz/PoplarSeed-VIS/647a407d8dc7f95d1c257f1144b38ea31f20d8ed/Supplementary_Data_S1.zip) and obtain this `Supplementary_Data_S2` folder from repository tag `revision-2026-11-30-v11`. Run the commands below from the directory containing the two folders. `Supplementary_Data_S1` should contain `images/`, `masks/`, `data/`, `code/` and `requirements.txt`. We used the Python 3.12 environment and pinned dependencies specified in S1. The commands save new results in `reproduced/`.
+Unpack Supplementary_Data_S1.zip from the parent directory of this release. Run the commands below from the directory containing the two folders. `Supplementary_Data_S1` should contain `images/`, `masks/`, `data/`, `code/` and `requirements.txt`. We used the Python 3.12 environment and pinned dependencies specified in S1. The commands save new results in `reproduced/`.
 
 ```text
 python -m pip install -r Supplementary_Data_S1/requirements.txt

@@ -1,0 +1,18 @@
+{
+  "sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "weights": "resnet18-f37072fd.pth",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "hardware": "NVIDIA GeForce RTX 4080",
+  "target": "recorded source",
+  "input": "whole 230x230 RGB resized to 224x224 with PIL bilinear interpolation",
+  "classifier_features": "512 pooled frozen values",
+  "primary_seed": 42,
+  "head_rate": 0.001,
+  "head_epochs": 50,
+  "svm_parameters": {
+    "svc__C": 10,
+    "svc__gamma": 0.001
+  },
+  "svm_cv_macro_f1": 0.886176714957233
+}

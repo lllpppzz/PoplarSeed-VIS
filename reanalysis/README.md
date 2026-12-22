@@ -1,6 +1,6 @@
 # PoplarSeed-VIS
 
-We provide PoplarSeed-VIS for individual-seed phenotyping and identification of poplar seed materials. Our dataset contains **2,426 RGB images**, covering **seven materials**, **13 harvest batches** and **four source regions**. Our updated resource pairs each 230 × 230-pixel TIFF with the binary PNG foreground mask we generated from that image. We use the same seed ID for its image, mask, phenotype record and training or test assignment.
+We provide 2,426 single-seed RGB images, their automatic masks and 92 visible trait measurements from seven recorded sources in four provinces. The identifier links an image to its mask, its harvest, the extracted traits and the evaluation splits.
 
 ## Dataset composition
 
@@ -15,9 +15,9 @@ We provide PoplarSeed-VIS for individual-seed phenotyping and identification of 
 | Northeast China | LIAON XQY | 147 | 1 |
 | Total | 7 materials | 2,426 | 13 |
 
-The TIFF images are 230 × 230 pixels, with a standardized image scale of **20 μm/pixel** in both directions. We provide all 2,426 single-seed TIFFs in `date.zip`. We removed 80 auxiliary text logs generated during image processing from the image download and Supplementary Data S1.
+The 230 × 230-pixel TIFFs are standardized at 20 μm per pixel. The image-only download date.zip and the images folder in S1 contain the same 2,426 TIFFs.
 
-We organize the images by region, material and harvest batch. Folder suffixes distinguish seed harvest dates within a cultivar. The four NJFU 895 folders are harvest batches of the same cultivar. For materials with multiple batches, harvests were separated by several days; `-1` denotes an earlier harvest. Exact dates and numerical day intervals are not supplied. Both `date.zip` and Supplementary Data S1 assign Shanxi to North China and Henan to Central China, with the same material and harvest-batch folders. In `data/image_manifest.csv`, `archive_relative_path` gives the current path in `date.zip`, and `image_path` gives the path in Supplementary Data S1. The `source_relative_path` and `legacy_region` fields record the original archive for provenance.
+We organize the images by region, material and harvest batch. Folder suffixes distinguish seed harvest dates within a source. The four NJFU 895 folders are harvest batches of the same source. For materials with multiple batches, harvests were separated by several days; `-1` denotes an earlier harvest. Exact dates and numerical day intervals are not supplied. Both `date.zip` and Supplementary Data S1 assign Shanxi to North China and Henan to Central China, with the same material and harvest-batch folders. In `data/image_manifest.csv`, `archive_relative_path` gives the current path in `date.zip`, and `image_path` gives the path in Supplementary Data S1. The `source_relative_path` and `legacy_region` fields record the original archive for provenance.
 
 ## Files and records
 
@@ -58,19 +58,19 @@ python code/classification_revision.py
 python code/make_revision_figures.py
 ```
 
-The fixed allocation contains 1,940 training images and 486 test images. All descriptor comparisons use these same records. Fixed RBF SVMs use `C=50` and `gamma='scale'`. We reproduce fixed-benchmark cross-validation on its archived folds and provide the metrics and individual predictions. Parameter selection uses a separate allocation of five training-only folds, with standardization refitted within each fold and macro-F1 as the selection criterion. The saved test set is shared by the fixed, tuned and reduced-feature comparisons. Parameter tuning applies to the seven-material comparisons; the paired four-material harvest-batch benchmark retains fixed SVM settings.
+The seven-source allocation contains 1,940 training images and 486 test images. Fixed RBF SVMs use `C=50` and `gamma='scale'`. We reproduce fixed-benchmark cross-validation on its archived folds and provide the metrics and individual predictions. Parameter selection uses a separate allocation of five training-only folds, with standardization refitted within each fold and macro-F1 as the selection criterion. The saved test set is shared by the fixed, tuned and reduced-feature comparisons. Parameter tuning applies to the seven-material comparisons; the paired four-material harvest-batch benchmark retains fixed SVM settings.
 
 We supply 2,000 hierarchical resamples and 1,000 block permutations per descriptor group. Resampling selects harvest batches within each material, followed by images within the selected groups. We also evaluate the four materials with multiple harvest batches using 32 overlapping holdout configurations and summarize the ten distinct held-out groups separately.
 
 ## Interpretation of the records
 
-Each material label combines a variety name and its recorded source. We sampled seven varieties across four provinces, with two from Shanxi, one from Henan, three from Liaoning and one from Jiangsu. Because no variety was sampled in more than one province, we cannot estimate the effect of region on seed phenotypes within a given variety. Batch identifiers refer to different seed harvest dates within each material. Mother-tree membership and batch-specific storage logs are unavailable, so harvest batches do not establish independent mother-tree replication. The three LIAON materials each have one group, so their resampling intervals remain conditional on that observed group. The 32 holdout configurations share batches and are not independent biological replicates. They evaluate transfer in both temporal directions, not prospective early-to-late prediction alone.
+We collected open-pollinated capsules. The recorded source describes the plant material from which the capsules were collected. The fields named variety and material share this meaning. The class does not establish the genetic identity of the offspring. The suffix identifies the harvest. Each source was sampled in one province. The three LIAON sources have one observed harvest each. We cannot link individual images to mother trees or to the original camera frames. Image IDs identify observations and cannot certify unique physical seeds. The 32 holdout configurations reuse harvests, and both earlier and later harvests were tested.
 
 ## Version and use
 
 We provide these files for academic and non-commercial research use under the conditions in `LICENSE.txt`.
 
-- Package version: `revision-2026-11-27-v10`.
+- Unified release: agronomy-4776384-v1
 - Image archive commit: `251a829552fe6355f43dd64492392c67f257d9a5`.
 - Image archive (`date.zip`) SHA256: `d6a230f2b854b53de4042442461653109ad906c772e79c56808b84a8ef749530`.
 - The complete package SHA256 is provided in `Supplementary_Data_S1.sha256` alongside the ZIP.

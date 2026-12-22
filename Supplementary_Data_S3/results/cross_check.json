@@ -1,0 +1,18 @@
+{
+  "splits": 32,
+  "paired": true,
+  "sources": [
+    "HENAN ZL",
+    "NJFU 895",
+    "SHANXI QZ",
+    "SHANXI XY"
+  ],
+  "archived_predictions_reproduced": 49488,
+  "models": {
+    "SVM92": "Pipeline(steps=[('standardscaler', StandardScaler()), ('svc', SVC(C=50))])",
+    "SVM68": "Pipeline(steps=[('standardscaler', StandardScaler()), ('svc', SVC(C=50))])",
+    "RF92": "RandomForestClassifier(n_estimators=128, n_jobs=1, random_state=42)",
+    "HGB92": "HistGradientBoostingClassifier(early_stopping=False, max_bins=64,\n                               random_state=42)",
+    "ResNet18-SVM": "Pipeline(steps=[('standardscaler', StandardScaler()), ('svc', SVC(C=50))])"
+  }
+}

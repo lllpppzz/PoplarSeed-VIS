@@ -1,0 +1,11 @@
+{
+  "image_records": 2426,
+  "verified_cross_configurations": 320,
+  "verified_cross_predictions": 247440,
+  "verified_CNN_pipelines": 4,
+  "zero_saturation_removal_over_5_degrees": 41,
+  "max_hue_change": 49.010638929901006,
+  "benchmark_median_s": 14.01703260001,
+  "median_images_per_minute": 10384.50891524,
+  "all_checks_passed": true
+}
