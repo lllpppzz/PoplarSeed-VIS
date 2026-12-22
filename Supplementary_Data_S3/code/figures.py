@@ -70,42 +70,101 @@ def gradbar(a,x,y,w,c):
     ramp=np.linspace(bottom,top,160)
     a.imshow(ramp[:,None,:],extent=[x-w/2,x+w/2,0,y],origin='lower',aspect='auto',zorder=2)
 def workflow():
+    """One accepted specimen per harvest. The lower row follows a single image ID."""
+    import sys,cv2
+    sys.path.insert(0,str(S1/'code'))
+    from phenotype_core import masked_glcm,morphology,color_features
+    sys.path.pop(0)
+    W,H=686,298
+    f=plt.figure(figsize=(W/72,H/72))
+    a=f.add_axes([0,0,1,1]);a.set_xlim(0,W);a.set_ylim(0,H);a.axis('off')
+    def txt(x,y,s,size=12,c=navy,b=False,ha='center',**kw):
+        a.text(x,y,s,ha=ha,va='center',fontsize=size,color=c,weight='bold'if b else 'normal',**kw)
+    def line(x,y,r,t,c=soft,lw=.8,**kwargs):
+        a.plot([x,r],[y,t],color=c,lw=lw,solid_capstyle='butt',**kwargs)
+    def area(x,y,w,h,c):
+        a.add_patch(Rectangle((x,y),w,h,facecolor=c,lw=0))
+    def photo(rgb,fg,cx,cy,scale):
+        v,u=np.where(fg)
+        x,y=np.mean([u.min(),u.max()]),np.mean([v.min(),v.max()])
+        ar=np.dstack((rgb,fg.astype('uint8')*255))
+        ax=f.add_axes([(cx-(x+.5)*scale)/W,(cy-(229-y+.5)*scale)/H,230*scale/W,230*scale/H])
+        ax.imshow(ar,interpolation='bilinear');ax.axis('off')
     order=['HENAN ZL','LIAON LHY','LIAON MZHY','LIAON XQY','NJFU 895','SHANXI QZ','SHANXI XY']
-    f=plt.figure(figsize=(8.6,3.66))
-    a=f.add_axes([0,0,1,1]);a.set_xlim(0,1);a.set_ylim(0,1);a.axis('off')
-    captions=['Harvest records','Single-seed images','Visible traits']
-    for i,(l,w) in enumerate([(.004,.303),(.35,.301),(.693,.303)]):
-        c=[marine,sea,'#68529A'][i]
-        a.add_patch(FancyBboxPatch((l,.208),w,.761,boxstyle='round,pad=.001,rounding_size=.012',
-                                  transform=a.transAxes,facecolor='#F5F8FA',edgecolor='#D1E0E8',linewidth=.9))
-        a.text(l+w/2,.885,captions[i],ha='center',va='center',fontweight='bold',size=14,color=c)
-        a.plot([l+.019,l+w-.019],[.817]*2,color=c,lw=1.35)
-    for i,v in enumerate(order):
-        n=int((d.variety==v).sum());yy=.751-i*.075
-        a.text(.019,yy,v,fontsize=10.5,va='center')
-        a.add_patch(Rectangle((.156,yy-.014),.085*n/781,.028,color=marine,lw=0))
-        a.text(.290,yy,str(n),va='center',ha='right',fontsize=10.7)
-    for left in (.311,.656):
-        a.add_patch(FancyArrowPatch((left,.572),(left+.036,.572),arrowstyle='-|>',mutation_scale=12,color=bluegrey,lw=1.6))
-    subset=d[d.variety=='SHANXI QZ']
-    sid=subset.loc[(subset.area_mm2-subset.area_mm2.median()).abs().idxmin(),'seed_id']
-    rgb,fg=get_image(sid)
-    for j in range(2):
-        ax=f.add_axes([.363+.14*j,.407,.132,.365])
-        pic=np.where(fg[:,:,None],rgb,246).astype('uint8') if not j else np.where(fg[:,:,None],np.uint8([28,128,126]),246).astype('uint8')
-        ax.imshow(pic);ax.set_xlim(53,177);ax.set_ylim(207,23);ax.axis('off')
-        a.text(.429+.14*j,.36,'RGB' if not j else 'Mask',fontsize=11,weight='bold',ha='center')
-    a.text(.501,.266,sid,ha='center',fontsize=11,color=bluegrey)
-    samples.append(dict(figure='1',seed_id=sid,criterion='closest to source median area'))
-    for j,(n,label,c) in enumerate([(11,'Morphology',marine),(57,'Color',sea),(24,'Texture','#8062A9')]):
-        yy=.710-.176*j
-        a.text(.719,yy,label,ha='left',fontsize=12)
-        a.text(.969,yy,str(n),ha='right',fontsize=12,weight='bold',color=c)
-        a.add_patch(Rectangle((.719,yy-.077),.248,.035,color='#E2E8EE',lw=0))
-        a.add_patch(Rectangle((.719,yy-.077),.248*n/57,.035,color=c,lw=0))
-    for xx,ss in [(.155,'7 sources, 13 harvests'),(.5,'2,426 image–mask pairs'),(.844,'92 descriptors')]:
-        a.text(xx,.103,ss,fontsize=12.4,fontweight='bold',ha='center')
-    finish(f,'Figure_01')
+    colors=[marine,'#177C80','#177C80','#177C80','#725C96','#2E6890','#2E6890']
+    widths=[86,79,93,84,138,87,87]
+    x=4
+    for ix,(v,w,col) in enumerate(zip(order,widths,colors)):
+        sub=d[d.variety==v]
+        gr=list(sub.groupby('batch',sort=True))
+        txt(x+w/2,286,v,12.3,col,True)
+        line(x,275,x+w,275,col,1.45)
+        for j,(batch,t) in enumerate(gr):
+            row=t.loc[(t.area_mm2-t.area_mm2.median()).abs().idxmin()]
+            sid=row.seed_id
+            samples.append(dict(figure='1',seed_id=sid,criterion='closest to harvest median projected area'))
+            rgb,fg=get_image(sid)
+            cx=x+(w*(j+.5)/len(gr))
+            if batch=='SHANXI QZ-1':
+                focus=row
+                area(cx-19,181,38,91,'#E2F3F1')
+            photo(rgb,fg,cx,235,.382)
+            txt(cx,190,batch.split()[-1],11.8,sea if batch=='SHANXI QZ-1'else navy,True)
+        x+=w+4
+    assert len(samples)==13 and focus.seed_id=='SHANXI QZ-1-153'
+    line(8,165,8+50*.382,165,navy,2.8)
+    txt(32,165,'1 mm',12,navy,False,'left')
+    txt(82,165,'7 sources     13 harvests     2,426 images',13.2,navy,True,'left')
+    txt(674,165,'92 descriptors',13.2,navy,True,'right')
+    area(355,150,205,29,'#E2F3F1')
+    txt(457,164.5,focus.seed_id,13.7,'#006F6C',True)
+    line(4,146,682,146,'#AAC5CF',.9)
+    for x in (230,460):
+        line(x,9,x,136,'#C8DBE3',.9)
+    rgb,fg=get_image(focus.seed_id)
+    m0=morphology(fg);h0=color_features(rgb,fg)
+    assert all(abs(float(focus[key])-val)<1e-6 for box in [m0,h0] for key,val in box.items())
+    txt(115,129,'Morphology  (11)',14.7,marine,True)
+    txt(345,129,'Color  (57)',14.7,sea,True)
+    txt(571,129,'Texture  (24)',14.7,'#70528F',True)
+    # Dimensions are the lengths of the two sides of the oriented bounding rectangle.
+    q=np.asarray(fg,dtype='uint8')
+    cont=max(cv2.findContours(q,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=cv2.contourArea)
+    (xx,yy),(w,h),theta=cv2.minAreaRect(cont)
+    support=abs(np.cos(np.deg2rad(theta)))+abs(np.sin(np.deg2rad(theta)))
+    corners=cv2.boxPoints(((xx,yy),(w+support,h+support),theta))
+    rect=f.add_axes([6/W,10/H,87/W,102/H])
+    rect.contourf(fg.astype(float),levels=(.5,1.5),colors=[marine],antialiased=True)
+    rect.add_patch(plt.Polygon(corners,fill=False,ec='#487A99',lw=1.15,ls='--'))
+    rect.set_xlim(xx-70,xx+70);rect.set_ylim(yy+82,yy-82)
+    rect.set_aspect('equal');rect.axis('off')
+    for y,n,v in [(95,'Length',f'{focus.length_mm:.2f} mm'),(63,'Width',f'{focus.width_mm:.2f} mm'),(31,'Area',f'{focus.area_mm2:.2f} mm²')]:
+        txt(94,y,n,12.6,navy,False,'left');txt(219,y,v,12.6,marine,True,'right')
+    # Equal-width saturation bins in [0,1], normalized within the foreground.
+    vals=np.array([focus[f's_hist_{i:02d}']for i in range(16)])*100
+    assert np.isclose(vals.sum(),100)
+    chart=f.add_axes([269/W,46/H,175/W,61/H])
+    for n in [0,10,20]:chart.axhline(n,color='#D5E5E9',lw=.7,zorder=0)
+    sc=LinearSegmentedColormap.from_list('sat',['#BBDDD8','#01837F','#0F464B'])
+    chart.bar((np.arange(16)+.5)/16,vals,.054,color=sc(np.linspace(.07,.99,16)),zorder=2)
+    chart.set_xlim(0,1);chart.set_ylim(0,23)
+    chart.set_xticks([0,.5,1],['0','0.5','1'])
+    chart.set_yticks([10,20],['10%','20%'])
+    chart.tick_params(labelsize=11.6,pad=3)
+    txt(345,12,'Mean saturation  '+f'{focus.s_mean:.3f}',12.8,sea,True)
+    pp=masked_glcm(cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY),fg,1)
+    ent=-np.sum(pp*np.log2(np.maximum(pp,1e-16)),axis=(1,2)).mean()
+    assert np.isclose(ent,focus.glcm_entropy_d1)
+    cm=LinearSegmentedColormap.from_list('cooccurrence',['#F2F0F7','#D3C8E2','#9A76AD','#493566','#201F4C'])
+    mat=f.add_axes([480/W,24/H,86/W,86/H])
+    mat.imshow(np.log10(np.maximum(pp.mean(0),1e-5)),vmin=-5,vmax=-1,origin='lower',interpolation='none',cmap=cm)
+    mat.set_xticks([0,31]);mat.set_yticks([31]);mat.tick_params(labelsize=11,pad=2.3)
+    txt(624,92,'Mean GLCM',12.5,navy,True)
+    txt(624,74,'1-pixel step',12.2,navy)
+    txt(624,44,'Mean entropy',12.5,navy)
+    txt(624,25,f'{ent:.2f} bits',13.3,'#70528F',True)
+    f.savefig(F/'Figure_01.tiff',dpi=600,pil_kwargs={'compression':'tiff_lzw'})
+    plt.close(f)
 def comparison():
     sc=get('cross_splits')
     f,(a,b)=plt.subplots(2,1,figsize=(8.2,6.4),gridspec_kw={'height_ratios':[1.17,1]})

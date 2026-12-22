@@ -1,5 +1,17 @@
 figure,seed_id,criterion
-1,SHANXI QZ-1-166,closest to source median area
+1,HENAN ZL-1-145,closest to harvest median projected area
+1,HENAN ZL-2-57,closest to harvest median projected area
+1,LIAON LHY-1-12,closest to harvest median projected area
+1,LIAON MZHY-1-145,closest to harvest median projected area
+1,LIAON XQY-1-77,closest to harvest median projected area
+1,NJFU895-1-91,closest to harvest median projected area
+1,NJFU895-2-197,closest to harvest median projected area
+1,NJFU895-3-29,closest to harvest median projected area
+1,NJFU895-4-17,closest to harvest median projected area
+1,SHANXI QZ-1-153,closest to harvest median projected area
+1,SHANXI QZ-2-197,closest to harvest median projected area
+1,SHANXI XY-1-15,closest to harvest median projected area
+1,SHANXI XY-2-116,closest to harvest median projected area
 S9,SHANXI QZ-1-82,"within-group saturation quartile, majority prediction"
 S9,SHANXI QZ-1-66,"within-group saturation quartile, majority prediction"
 S9,SHANXI QZ-1-18,"within-group saturation quartile, majority prediction"
