@@ -4,7 +4,7 @@ We collected open-pollinated poplar seeds from seven recorded sources in four Ch
 
 ## One version for all analyses
 
-[Download the complete release](https://github.com/lllpppzz/PoplarSeed-VIS/archive/refs/tags/agronomy-4776384-v2.zip) or [browse the fixed version](https://github.com/lllpppzz/PoplarSeed-VIS/tree/agronomy-4776384-v2). Unpack the download and then extract Supplementary_Data_S1.zip into the same root directory. This creates three sibling folders. Use a short local path on Windows. The identification task uses the [recorded source](source_records.csv) of each open-pollinated collection.
+[Download the complete release](https://github.com/lllpppzz/PoplarSeed-VIS/archive/refs/tags/agronomy-4776384-v3.zip) or [browse the fixed version](https://github.com/lllpppzz/PoplarSeed-VIS/tree/agronomy-4776384-v3). Unpack the download and then extract Supplementary_Data_S1.zip into the same root directory. This creates three sibling folders. Use a short local path on Windows. The identification task uses the [recorded source](source_records.csv) of each open-pollinated collection.
 
 - **[S1](Supplementary_Data_S1.zip)** contains the images, matching masks, measurements, metadata, splits, benchmark predictions and code. The [reanalysis folder](reanalysis) also provides browsable code and tables. The image-only archive [date.zip](date.zip) duplicates the TIFFs for users who need only the images.
 - **[S2](Supplementary_Data_S2/README.md)** contains threshold perturbations, digital shapes with known dimensions and the three-classifier comparison for the seven-source split.

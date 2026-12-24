@@ -111,7 +111,7 @@ def confusion():
   for spine in ax.spines.values():spine.set_visible(False)
  cax=fig.add_axes([.91,.16,.018,.70]);cb=fig.colorbar(im,cax=cax);cb.set_label('Within-material row (%)',fontsize=11)
  fig.supxlabel('Predicted material',y=.035,fontsize=12);fig.supylabel('Observed material',x=.015,fontsize=12)
- save(fig,14,'Confusion matrices. Numbers are image counts; color indicates within-row percentages. Blank cells are zero.',['data/primary_predictions.csv'])
+ save(fig,15,'Confusion matrices. Numbers are image counts; color indicates within-row percentages. Blank cells are zero.',['data/primary_predictions.csv'])
 
 def contributions():
     delta = pd.read_csv(WORK / 'tables/paired_representation_differences.csv')
@@ -193,7 +193,7 @@ def contributions():
     fig.legend(handles=handles, labels=['Fixed parameters', 'Training-only tuning'],
                handler_map={tuple: HandlerTuple(ndivide=None)}, handlelength=3.0,
                loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(.53, .025), fontsize=10.5)
-    save(fig, 15,
+    save(fig, 16,
          'Accuracy, paired macro-F1 changes after descriptor removal, and permutation losses with mean ± SD.',
          ['tables/primary_and_ablation_metrics.csv', 'tables/paired_representation_differences.csv',
           'tables/block_permutation_summary.csv'])
@@ -215,7 +215,7 @@ def batch_outcomes():
   ax.errorbar(r.matched_mean*100,i+.1,xerr=np.array([[(r.matched_mean-r.matched_min)*100],[(r.matched_max-r.matched_mean)*100]]),fmt='o',markerfacecolor='white',color=color,ms=6,capsize=2,lw=1.2)
  ax.set_yticks(range(len(tab)),[r.held_batch.split(' ',1)[1] for r in tab.itertuples()]);ax.set_ylim(len(tab)-.5,-.5);ax.set_xlim(0,103);ax.set_xticks(range(0,101,20));ax.set_xlabel('Material-specific recall (%)');ax.grid(axis='x');ax.tick_params(axis='y',length=0);ax.spines['left'].set_visible(False)
  fig.legend(handles=[Line2D([],[],marker='^',color='#536973',label='Held-out harvest batch'),Line2D([],[],marker='o',markerfacecolor='white',color='#536973',label='Matched random control')],loc='lower center',ncol=2,frameon=False,bbox_to_anchor=(.53,.015))
- save(fig,16,'Ten held-out-batch outcomes for the combined model. Symbols show means and bars ranges across overlapping training contexts.',['tables/ten_batch_combined_with_controls.csv'])
+ save(fig,17,'Ten held-out-batch outcomes for the combined model. Symbols show means and bars ranges across overlapping training contexts.',['tables/ten_batch_combined_with_controls.csv'])
 
 def main():
  (WORK/'figures').mkdir(exist_ok=True)

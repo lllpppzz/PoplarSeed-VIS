@@ -201,7 +201,7 @@ def comparison():
     b.text(.01,1.07,'Mean change',transform=b.transAxes,fontsize=11.5,color=navy)
     b.text(.315,1.07,'−1.91  withheld',transform=b.transAxes,color=rust,weight='bold')
     b.text(.675,1.07,'+0.25  random',transform=b.transAxes,color=sea,weight='bold')
-    finish(f,'Figure_17')
+    finish(f,'Figure_18')
 def qzdest():
     t=get('qz_destination_summary');t=t[t.model=='Combined']
     codes=['SHANXI QZ','SHANXI XY','NJFU 895','HENAN ZL']
@@ -221,7 +221,7 @@ def qzdest():
     a.set_xlabel('Predicted source');a.set_ylabel('Share of withheld images (%)')
     a.legend(handles=[dot(marine,'QZ-1  (178 images)','s'),dot(rust,'QZ-2  (200 images)','s')],ncol=2,
              loc='upper center',bbox_to_anchor=(.54,1.10))
-    finish(f,'Figure_18')
+    finish(f,'Figure_19')
 def offline():
     t=get('offline_timing').query('run > 0')
     f,(a,b)=plt.subplots(1,2,figsize=(8.0,2.85),gridspec_kw={'width_ratios':[1.17,1]})
@@ -321,7 +321,7 @@ def seven():
         a.set_yticks(range(4,-1,-1),['SVM · 92','Random forest · 92','Boosting · 92','ResNet + SVM','ResNet + linear'])
         a.set_title(n,pad=7,fontsize=11.7)
         grid(a);a.set_xlabel('%',labelpad=0)
-    finish(f,'Figure_S6')
+    finish(f,'Figure_14')
 def harvest():
     t=get('held_recall').pivot(index='harvest',columns='model',values='mean')[models]*100
     f,a=plt.subplots(figsize=(8.15,5.3))
@@ -334,7 +334,7 @@ def harvest():
     a.set_yticks(range(9,-1,-1),t.index);grid(a)
     a.set_xlabel('Recall for each withheld harvest (%)')
     a.legend(handles=[dot(c,l,m) for c,l,m in zip(palette,['SVM 92','SVM 68','Forest','Boosting','ResNet + SVM'],['o','D','s','^','v'])],ncol=5,loc='lower center',bbox_to_anchor=(.42,1.025),handlelength=1.1,columnspacing=.8,handletextpad=.25,fontsize=10.6)
-    finish(f,'Figure_S7')
+    finish(f,'Figure_S6')
 def qz():
     t=get('qz_seed_frequencies')
     f,axs=plt.subplots(2,2,figsize=(7.8,5.65),sharey=True)
@@ -352,7 +352,7 @@ def qz():
             if i==0:a.set_title(b);a.set_xlim(.06,.72)
             else:a.set_xlim(.82,3.48)
             if j==0:a.set_ylabel('Assigned to XY (%)')
-    finish(f,'Figure_S8')
+    finish(f,'Figure_S7')
 def examples():
     data=get('qz_seed_frequencies')
     f=plt.figure(figsize=(7.6,3.9))
@@ -363,14 +363,14 @@ def examples():
             order=block.sort_values(['s_mean','seed_id'])
             row=order.iloc[round((.25+.25*(j%3))*(len(order)-1))]
             sid=row.seed_id
-            samples.append(dict(figure='S9',seed_id=sid,criterion='within-group saturation quartile, majority prediction'))
+            samples.append(dict(figure='S8',seed_id=sid,criterion='within-group saturation quartile, majority prediction'))
             left=.115+j*.142+(.029 if j>2 else 0)
             a=f.add_axes([left,.52-i*.41,.132,.33])
             seed(a,sid,True)
             f.text(left+.066,.473-i*.41,sid.rsplit('-',1)[-1],ha='center',fontsize=10.4)
     for x,l,c in [(.32,'Usually assigned to QZ',sea),(.78,'Usually assigned to XY',rust)]:
         f.text(x,.92,l,ha='center',fontsize=12.4,weight='bold',color=c)
-    finish(f,'Figure_S9')
+    finish(f,'Figure_S8')
 
 
 if __name__=='__main__':
